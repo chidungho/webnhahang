@@ -3,6 +3,17 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import promosData from "@/data/promos.json";
 
+function getFallbackSuggestions() {
+  return (promosData as any[]).slice(0, 4).map((promo) => ({
+    code: String(promo.code || "").toUpperCase(),
+    description: promo.description || "Ưu đãi đặc biệt",
+    discount:
+      promo.discountType === "percentage"
+        ? `${Number(promo.discountValue || 0)}%`
+        : `${Math.round(Number(promo.discountValue || 0) / 1000)}K`,
+  }));
+}
+
 export async function GET() {
   try {
     const db = await getDb();
@@ -50,6 +61,18 @@ export async function GET() {
           : `${(coupon.discount_value / 1000).toFixed(0)}K`),
     }));
 
+    if (formatted.length === 0) {
+      const hasCoupons = (await db.collection("coupons").estimatedDocumentCount()) > 0;
+      if (!hasCoupons) {
+        return NextResponse.json({
+          success: true,
+          data: getFallbackSuggestions(),
+          fallback: true,
+          warning: "Cơ sở dữ liệu chưa có mã giảm giá, đang dùng dữ liệu dự phòng",
+        });
+      }
+    }
+
     return NextResponse.json({
       success: true,
       data: formatted,
@@ -57,19 +80,10 @@ export async function GET() {
   } catch (error: any) {
     console.error("Suggestion Coupons GET Error:", error);
 
-    const fallbackData = (promosData as any[]).slice(0, 4).map((promo) => ({
-      code: String(promo.code || "").toUpperCase(),
-      description: promo.description || "Ưu đãi đặc biệt",
-      discount:
-        promo.discountType === "percentage"
-          ? `${Number(promo.discountValue || 0)}%`
-          : `${Math.round(Number(promo.discountValue || 0) / 1000)}K`,
-    }));
-
     return NextResponse.json(
       {
         success: true,
-        data: fallbackData,
+        data: getFallbackSuggestions(),
         fallback: true,
         warning: "Không thể kết nối cơ sở dữ liệu, đang dùng dữ liệu dự phòng",
       },

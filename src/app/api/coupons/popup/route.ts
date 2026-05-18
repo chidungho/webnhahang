@@ -28,6 +28,24 @@ function normalizePopupGradient(rawGradient?: string | null): string {
   return "linear-gradient(135deg, #dc2626 0%, #f97316 100%)";
 }
 
+function getFallbackPopupCoupons() {
+  return (promosData as any[]).slice(0, 3).map((promo, index) => ({
+    id: index + 1,
+    code: String(promo.code || "").toUpperCase(),
+    description: promo.description || null,
+    discount_type: promo.discountType === "fixed" ? "fixed" : "percentage",
+    discount_value: Number(promo.discountValue || 0),
+    min_order_amount: Number(promo.minOrderValue || 0),
+    max_discount_amount:
+      promo.maxDiscount === undefined || promo.maxDiscount === null
+        ? null
+        : Number(promo.maxDiscount),
+    popup_badge: index === 0 ? "Hot" : index === 1 ? "Uu dai" : "Deal",
+    popup_gradient: normalizePopupGradient(null),
+    popup_priority: index + 1,
+  }));
+}
+
 export async function GET() {
   try {
     const db = await getDb();
@@ -64,6 +82,18 @@ export async function GET() {
       popup_gradient: normalizePopupGradient(coupon.popup_gradient),
     }));
 
+    if (normalizedCoupons.length === 0) {
+      const hasCoupons = (await db.collection("coupons").estimatedDocumentCount()) > 0;
+      if (!hasCoupons) {
+        return NextResponse.json({
+          success: true,
+          data: getFallbackPopupCoupons(),
+          fallback: true,
+          warning: "Cơ sở dữ liệu chưa có mã giảm giá, đang dùng dữ liệu dự phòng",
+        });
+      }
+    }
+
     return NextResponse.json({
       success: true,
       data: normalizedCoupons,
@@ -71,28 +101,10 @@ export async function GET() {
   } catch (error: any) {
     console.error("Popup Coupons GET Error:", error);
 
-    const fallbackCoupons = (promosData as any[])
-      .slice(0, 3)
-      .map((promo, index) => ({
-        id: index + 1,
-        code: String(promo.code || "").toUpperCase(),
-        description: promo.description || null,
-        discount_type: promo.discountType === "fixed" ? "fixed" : "percentage",
-        discount_value: Number(promo.discountValue || 0),
-        min_order_amount: Number(promo.minOrderValue || 0),
-        max_discount_amount:
-          promo.maxDiscount === undefined || promo.maxDiscount === null
-            ? null
-            : Number(promo.maxDiscount),
-        popup_badge: index === 0 ? "Hot" : index === 1 ? "Uu dai" : "Deal",
-        popup_gradient: normalizePopupGradient(null),
-        popup_priority: index + 1,
-      }));
-
     return NextResponse.json(
       {
         success: true,
-        data: fallbackCoupons,
+        data: getFallbackPopupCoupons(),
         fallback: true,
         warning: "Không thể kết nối cơ sở dữ liệu, đang dùng dữ liệu dự phòng",
       },

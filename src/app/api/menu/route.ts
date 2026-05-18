@@ -68,6 +68,19 @@ export async function GET(request: NextRequest) {
       })
       .toArray();
 
+    if (items.length === 0) {
+      const fallbackItems = getMenuFallback(category, available);
+      if (fallbackItems.length > 0) {
+        return NextResponse.json({
+          success: true,
+          data: fallbackItems,
+          count: fallbackItems.length,
+          fallback: true,
+          warning: "Cơ sở dữ liệu chưa có dữ liệu thực đơn, đang dùng dữ liệu dự phòng",
+        });
+      }
+    }
+
     return NextResponse.json({
       success: true,
       data: items,

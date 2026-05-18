@@ -2,8 +2,11 @@
 
 Website dat mon va dat ban truc tuyen cho nha hang Bun Bo Hue Co Do.
 
-Link deploy:
-https://bun-bo-co-do-hue.vercel.app/
+## Tac gia
+
+- Author: Chí Dũng
+- GitHub: https://github.com/chidungho
+- Repository: https://github.com/chidungho/webnhahang.git
 
 ## Cap nhat quan trong
 

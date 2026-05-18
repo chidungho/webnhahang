@@ -310,7 +310,7 @@ function generateOrderEmailHTML(
                   <a href="tel:0123456789" style="color: #B33A2B; text-decoration: none;">📞 Hotline: 0123.456.789</a>
                 </div>
                 <div style="margin: 5px 0;">
-                  <a href="mailto:leminhhuy1122@gmail.com" style="color: #B33A2B; text-decoration: none;">✉️ Email: leminhhuy1122@gmail.com</a>
+                  <a href="https://github.com/chidungho" style="color: #B33A2B; text-decoration: none;">GitHub: https://github.com/chidungho</a>
                 </div>
                 <div style="margin: 5px 0; color: #999; font-size: 12px;">
                   🏠 Địa chỉ: Huế, Việt Nam
@@ -723,7 +723,7 @@ function generateReservationEmailHTML(
                   <a href="tel:0123456789" style="color: #B33A2B; text-decoration: none;">📞 Hotline: 0123.456.789</a>
                 </div>
                 <div style="margin: 5px 0;">
-                  <a href="mailto:leminhhuy1122@gmail.com" style="color: #B33A2B; text-decoration: none;">✉️ Email: leminhhuy1122@gmail.com</a>
+                  <a href="https://github.com/chidungho" style="color: #B33A2B; text-decoration: none;">GitHub: https://github.com/chidungho</a>
                 </div>
                 <div style="margin: 5px 0; color: #999; font-size: 12px;">
                   🏠 Địa chỉ: Huế, Việt Nam
@@ -848,7 +848,7 @@ function generateReservationStatusEmailHTML(
           <tr>
             <td style="background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #ddd;">
               <p style="margin: 0; color: #999; font-size: 13px;">
-                Bún Bò Huế Cố Đô | 📞 0123456789 | ✉️ leminhhuy1122@gmail.com
+                Bún Bò Huế Cố Đô | 📞 0123456789 | GitHub: https://github.com/chidungho
               </p>
             </td>
           </tr>

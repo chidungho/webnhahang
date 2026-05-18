@@ -3,7 +3,9 @@ const path = require("path");
 const dns = require("dns");
 const { MongoClient } = require("mongodb");
 const bcrypt = require("bcryptjs");
-require("dotenv").config({ path: path.join(process.cwd(), ".env.local") });
+
+require("dotenv").config({ path: path.join(process.cwd(), ".env") });
+require("dotenv").config({ path: path.join(process.cwd(), ".env.local"), override: true });
 
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
 const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || "bun_bo_hue_co_do";
@@ -273,7 +275,7 @@ async function seedAdmin(db) {
   );
 
   await ensureCounters(db, "users", adminId);
-  return { username: ADMIN_USERNAME, password: ADMIN_PASSWORD };
+  return { username: ADMIN_USERNAME };
 }
 
 async function main() {
@@ -306,7 +308,7 @@ async function main() {
     console.log(`- Combos: ${comboCount}`);
     console.log(`- Coupons: ${couponCount}`);
     console.log(`- Admin username: ${adminInfo.username}`);
-    console.log(`- Admin password: ${adminInfo.password}`);
+    console.log("- Admin password: configured via ADMIN_PASSWORD");
     console.log("\nLưu ý: Hãy đổi mật khẩu admin sau khi đăng nhập lần đầu.");
   } finally {
     await client.close();

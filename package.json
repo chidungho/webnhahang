@@ -2,6 +2,11 @@
   "name": "bun-bo-hue-co-do",
   "version": "1.0.0",
   "private": true,
+  "author": "Chí Dũng",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chidungho/webnhahang.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
